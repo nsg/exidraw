@@ -47,6 +47,12 @@ export function Modal({ title, onClose, children, footer, wide }: ModalProps) {
       ref={ref}
       className={`modal${wide ? " modal--wide" : ""}`}
       aria-label={title}
+      // Keys typed in the dialog are the dialog's. Excalidraw listens on the
+      // document (handleKeyboardGlobally) and only skips text, number and
+      // password inputs, so typing "d" in an e-mail or search field would pick
+      // the diamond tool, and its handling of Esc kept the dialog open.
+      onKeyDown={(e) => e.stopPropagation()}
+      onKeyUp={(e) => e.stopPropagation()}
       onMouseDown={(e) => {
         const dialog = ref.current!;
         if (e.target !== dialog) return;
